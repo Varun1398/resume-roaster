@@ -1,20 +1,7 @@
-import { createContext, useContext } from "react";
-
-interface ThemeContextType {
-  mode: string;
-  toggleTheme: () => void;
-}
-
-export const ThemeContext = createContext<ThemeContextType | undefined>(
-  undefined,
-);
+import { useRoastlyStore } from "../../app/roastlyStore";
 
 export const useThemeMode = () => {
-  const context = useContext(ThemeContext);
-
-  if (!context) {
-    throw new Error("useThemeMode must be used within ThemeProvider");
-  }
-
-  return context;
+  const mode = useRoastlyStore((state) => state.mode);
+  const toggleTheme = useRoastlyStore((state) => state.toggleTheme);
+  return { mode, toggleTheme };
 };
