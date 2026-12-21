@@ -17,7 +17,7 @@ interface UploadProps {
   showSnackBar: boolean;
   onClose: () => void;
   errorMsg: string | undefined;
-  onUploadRequest: (formData: FormData) => void;
+  onUploadRequest: (file: File) => void;
 }
 
 const Upload = ({
@@ -32,11 +32,7 @@ const Upload = ({
     (selectedFiles: File[]) => {
       const file = selectedFiles[0];
       if (!file) return;
-      const formData = new FormData();
-
-      formData.append("file", file);
-
-      onUploadRequest(formData);
+      onUploadRequest(file);
     },
     [onUploadRequest],
   );

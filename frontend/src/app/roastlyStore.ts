@@ -21,6 +21,8 @@ interface AuthState {
   setAuth: (userData: User, token: string) => void
   updateAccessToken: (token: string) => void
   logout: () => void
+  isInitializing: boolean
+  setIsInitializing: (value: boolean) => void
 }
 
 const roastlyStore: StateCreator<RoastlyStoreState> = (set) => ({
@@ -29,13 +31,14 @@ const roastlyStore: StateCreator<RoastlyStoreState> = (set) => ({
   accessToken: null,
   isAuthenticated: false,
   user: null,
+  isInitializing: true,
 
   // actions
-  toggleTheme: () =>
-    set((state) => ({ mode: state.mode === "dark" ? "light" : "dark" })),
+  toggleTheme: () => set((state) => ({ mode: state.mode === "dark" ? "light" : "dark" })),
   setAuth: (userData: User, token: string) => set(({ user: userData, accessToken: token, isAuthenticated: true })),
   updateAccessToken: (token: string) => set(({ accessToken: token })),
-  logout: () => set(({ user: null, accessToken: null, isAuthenticated: false }))
+  logout: () => set(({ user: null, accessToken: null, isAuthenticated: false })),
+  setIsInitializing: (value) => set({isInitializing: value})
 });
 
 export const useRoastlyStore = create<RoastlyStoreState>()(
