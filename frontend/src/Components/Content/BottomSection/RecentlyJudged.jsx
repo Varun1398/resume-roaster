@@ -23,7 +23,7 @@ export const RecentlyJudgedSection = () => {
   };
   return (
     <Box sx={{ pt: 4 }}>
-      {data?.recentRoast.length > 0 && <Typography
+      {data?.recentRoast?.length > 0 && <Typography
         variant="body2"
         color="text.secondary"
         sx={{ textAlign: "center", mb: 3, letterSpacing: 1 }}
@@ -34,7 +34,7 @@ export const RecentlyJudgedSection = () => {
         <Skeleton variant="rectangular" />
       ) : (
         <Grid container spacing={3} justifyContent={data?.recentRoast ? "center" : ""}>
-          {data?.recentRoast.map((recent) => (
+          {data?.recentRoast?.map((recent) => (
             <Grid size={{ xs: 12, md: 4 }} key={recent.id} onClick={() => navigate(`/roast/${recent.id}`)}>
               <Box
                 sx={{
