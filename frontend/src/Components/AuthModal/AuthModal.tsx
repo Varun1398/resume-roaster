@@ -17,10 +17,11 @@ import { useSignup } from "../../assets/Hooks/useSignup";
 interface AuthModalProps {
   open: boolean;
   onClose: () => void;
+  initialTab?: "login" | "signup";
 }
 
-const AuthModal = ({ open, onClose }: AuthModalProps) => {
-  const [selected, setSelected] = useState<string>("login");
+const AuthModal = ({ open, onClose, initialTab = "login" }: AuthModalProps) => {
+  const [selected, setSelected] = useState<string>(initialTab);
   const userLogin = useLoginHook();
   const userSignup = useSignup();
 
@@ -46,6 +47,7 @@ const AuthModal = ({ open, onClose }: AuthModalProps) => {
             backgroundColor: (theme) => `${theme.palette.background.paper}`,
             color: (theme) => `${theme.palette.background.default}`,
             border: (theme) => `1px solid ${theme.palette.roast.border}`,
+            backgroundImage: (theme) => theme.palette.roast.surfaceGradient,
             boxShadow: 8,
             overflow: "hidden",
           },

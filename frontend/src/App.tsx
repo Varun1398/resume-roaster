@@ -5,6 +5,7 @@ import Layout from "./Components/Layout/Layout";
 const RoastResult = lazy(() => import("./Components/RoastResults/RoastResult"));
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import RoastHome from "./Components/RoastHome/RoastHome";
+import ProfilePlaceholder from "./Components/Profile/ProfilePlaceholder";
 import { AuthInitializer } from "./Components/AuthInitializer";
 import { useRoastlyStore } from "./app/roastlyStore";
 
@@ -20,6 +21,7 @@ function AppContent() {
         <Route element={<Layout />}>
           <Route path="/" element={<RoastHome />} />
           <Route path="/roast/:roastId" element={<RoastResult />} />
+          <Route path="/profile" element={<ProfilePlaceholder />} />
         </Route>
       </Routes>
     </Suspense>

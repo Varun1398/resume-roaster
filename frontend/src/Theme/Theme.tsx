@@ -46,6 +46,7 @@ export const darkTheme = createTheme({
       buttonText: "#000",
       buttonHover: "#e6e6e6",
       card: "#111",
+      surfaceGradient: "linear-gradient(180deg, #2b2b2b 0%, #050505 100%)",
       border: "rgba(255,255,255,0.15)",
       avatar: "#fff", 
       progressBar: "#fff"
@@ -73,6 +74,7 @@ export const lightTheme = createTheme({
       buttonText: "#fff",
       buttonHover: "#333",
       card: "#fff",
+      surfaceGradient: "linear-gradient(180deg, #ffffff 0%, #f0f0f0 100%)",
       border: "rgba(0,0,0,0.12)",
       avatar: "#111",
       progressBar: "#111",
