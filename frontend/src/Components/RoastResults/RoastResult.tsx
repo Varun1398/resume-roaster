@@ -1,19 +1,35 @@
 import React from "react";
 import RoastHeader from "./RoastHeader/RoastHeader";
-import { Container, Skeleton } from "@mui/material";
+import { Container, Skeleton, Typography } from "@mui/material";
 import RoastScore from "./RoastScore/RoastScore";
 import RoastHighlight from "./RoastHighlight/RoastHighlight";
 import RoastCategories from "./RoastCategories/RoastCategories";
 import RoastShare from "./RoastShare/RoastShare";
 import { Navigate, useParams } from "react-router-dom";
 import { useGetRoastById } from "../../assets/Hooks/useGetRoastById";
+import RoastResultSkeleton from "./Skeleton/RoastResultSkeleton";
 
 const RoastResult = () => {
   const { roastId } = useParams();
-  const { data, isLoading } = useGetRoastById(roastId);
+  const { data, isLoading, isError } = useGetRoastById(roastId);
   const roast = data?.data?.roast;
-  if (isLoading || !roast) {
-    return <Skeleton variant="rectangular" />;
+  if (isLoading) {
+    return <RoastResultSkeleton />;
+  }
+  if(isError){
+    throw new Error
+  }
+  if (!roast) {
+    return (
+      <Container maxWidth="md" sx={{ py: 8, textAlign: "center" }}>
+        <Typography variant="h5" fontWeight={600}>
+          No Roast Found
+        </Typography>
+        <Typography color="text.secondary" sx={{ mt: 2 }}>
+          We couldn't find a roast associated with this ID.
+        </Typography>
+      </Container>
+    );
   }
   return (
     <Container maxWidth="md" sx={{ py: 8 }}>
