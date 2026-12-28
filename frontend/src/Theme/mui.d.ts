@@ -7,6 +7,7 @@ declare module "@mui/material/styles" {
       buttonText: string;
       buttonHover: string;
       card: string;
+      surfaceGradient: string;
       border: string;
       avatar: string;
       progressBar: string;
@@ -19,6 +20,7 @@ declare module "@mui/material/styles" {
       buttonText: string;
       buttonHover: string;
       card: string;
+      surfaceGradient: string;
       border: string;
       avatar: string;
       progressBar: string;

@@ -62,7 +62,11 @@ const Content = () => {
         {/* Auth Modal */}
         <AuthModal
           open={isAuthModalOpen}
-          onClose={() => setIsAuthModalOpen(false)}
+          onClose={() => {
+            setIsAuthModalOpen(false);
+            // Don't upload this file on a later login from the navbar.
+            setSelectedFile(null);
+          }}
         />
       </Container>
     </Box>
