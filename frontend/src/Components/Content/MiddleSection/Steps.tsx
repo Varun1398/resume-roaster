@@ -20,20 +20,18 @@ const Steps = () => {
   return (
     <Box>
       <Container maxWidth="md">
-        <Grid container spacing={1} justifyContent={"center"} sx={{paddingTop: {xs: 4, sm: 2}}}>
+        <Grid container spacing={1.5} justifyContent={"center"} sx={{paddingTop: {xs: 4, sm: 2}}}>
           {steps.map((card) => (
-            <Grid size={{ xs: 12, sm: 6 }} key={card.id}>
+            <Grid size={{ xs: 12, sm: 4 }} key={card.id}>
               <Card
                 sx={{
                   width: "100%",
-                  minHeight: {
-                    xs: 170,
-                    sm: 190,
-                  },
-                  p: {
-                    xs: 2,
-                    sm: 2.5,
-                  },
+                  height: "100%",
+                  minHeight: 130,
+                  p: 1,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
                   bgcolor: theme.palette.background.paper,
                   border: `1px solid ${theme.palette.roast.border}`,
                   borderRadius: 0,
@@ -47,7 +45,7 @@ const Steps = () => {
                 }}
               >
                 <CardContent>
-                  <Typography variant="h5" sx={{ mb: 2 }}>
+                  <Typography variant="h5" sx={{ mb: 1 }}>
                     {card.id}
                   </Typography>
                   <Typography>{card.title.toUpperCase()}</Typography>

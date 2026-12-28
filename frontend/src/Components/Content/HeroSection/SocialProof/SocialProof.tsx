@@ -2,21 +2,21 @@ import {
   Avatar,
   AvatarGroup,
   Box,
-  Skeleton,
   Typography,
   useTheme,
 } from "@mui/material";
 import React from "react";
 import useFetchRoastCount from "../../../../assets/Hooks/useFetchRoastCount";
-import FallbackLoader from "../../../Loader/FallbackLoader";
+import SocialProofSkeleton from "../../Skeleton/SocialProofSkeleton";
 
 const SocialProof = () => {
+  const theme = useTheme();
   const { data, isLoading } = useFetchRoastCount();
 
-if (isLoading || !data) return <Skeleton variant="rectangular" />;
+  if (isLoading) return <SocialProofSkeleton />;
+  if (!data) return null;
 
-  const avatarsToShow = Math.min(data?.roastCount, 4);
-  const theme = useTheme();
+  const avatarsToShow = Math.min(data.roastCount, 4);
 
   const showAvatars = () => {
     

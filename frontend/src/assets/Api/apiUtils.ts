@@ -27,7 +27,7 @@ export interface GetCount {
   status: string,
   status_code: number,
   roastCount: number,
-  recentRoast: RecentRoast
+  recentRoast: RecentRoast[]
 }
 
 export interface RecentRoast {
@@ -35,6 +35,7 @@ export interface RecentRoast {
   jobTitle: string,
   roastScore: string,
   careerStatus: string,
+  survivalTip: string,
   experience: number
 }
 

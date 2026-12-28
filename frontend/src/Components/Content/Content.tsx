@@ -22,7 +22,7 @@ const Content = () => {
     if (isAuthenticated && selectedFile) {
       const formData = new FormData();
       formData.append("file", selectedFile);
-      uploadMutation.mutateAsync(formData);
+      uploadMutation.mutate(formData);
       setSelectedFile(null);
     }
   }, [isAuthenticated, selectedFile]);
@@ -52,7 +52,10 @@ const Content = () => {
             showLoader={uploadMutation.isPending}
             showSnackBar={uploadMutation.openSnackBar}
             onClose={uploadMutation.closeSnackBar}
-            errorMsg={uploadMutation?.error?.response?.data?.detail}
+            errorMsg={
+              uploadMutation.error?.response?.data?.detail ??
+              "Upload failed. Please try again."
+            }
             onUploadRequest={handleSelectedFile}
           />
 

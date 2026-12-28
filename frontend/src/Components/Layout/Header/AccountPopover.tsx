@@ -86,6 +86,8 @@ const AccountPopover = ({
         open={isOpen}
         anchorEl={anchorEl}
         onClose={closePopover}
+        // Keep the page scrollbar visible; locking it makes the layout shift.
+        disableScrollLock
         anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
         transformOrigin={{ vertical: "top", horizontal: "right" }}
         slotProps={{

@@ -31,6 +31,7 @@ async def getRoastMeta():
                 "jobTitle": roast.job_title,
                 "roastScore": f"{roast.roast_score:.1f}",
                 "careerStatus": roast.career_status,
+                "survivalTip": roast.survival_tip,
                 "experience": roast.experience_years,
             }
             for roast in recent
