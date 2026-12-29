@@ -1,0 +1,53 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model RoastlyUser {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  roasts        Roast[]
+  refreshTokens RefreshToken[]
+}
+
+model Roast {
+  id              String      @id @default(uuid())
+  resumeHash      String?
+  name            String
+  jobTitle        String
+  experienceYears Float
+  roastScore      Float
+  careerStatus    String
+  summary         String
+  survivalTip     String
+  categories      Json
+  createdAt       DateTime    @default(now())
+  roastlyUser     RoastlyUser @relation(fields: [roastlyUserId], references: [id], onDelete: Cascade)
+  roastlyUserId   String
+
+  @@unique([roastlyUserId, resumeHash])
+}
+
+model RefreshToken {
+  id            String      @id @default(uuid())
+  tokenHash     String      @unique
+  expiresAt     DateTime
+  createdAt     DateTime    @default(now())
+  roastlyUser   RoastlyUser @relation(fields: [roastlyUserId], references: [id], onDelete: Cascade)
+  roastlyUserId String
+  familyId      String
+  revokedAt     DateTime?
+}
