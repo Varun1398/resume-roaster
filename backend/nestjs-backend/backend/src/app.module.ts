@@ -9,6 +9,7 @@ import { LoggerModule } from './logger/logger.module.js';
 import { RoastsModule } from './roasts/roasts.module.js';
 import { AuthorizationModule } from './authorization/authorization.module.js';
 import { ConfigModule } from '@nestjs/config';
+import { ResumeModule } from './resume/resume.module.js';
 
 @Module({
   imports: [UsersModule, DatabaseModule, ThrottlerModule.forRoot([{
@@ -21,7 +22,7 @@ import { ConfigModule } from '@nestjs/config';
     limit: 100
   }]), LoggerModule, RoastsModule, AuthorizationModule, ConfigModule.forRoot({
     isGlobal: true
-  })],
+  }), ResumeModule],
   controllers: [AppController],
   providers: [AppService, {
     provide: APP_GUARD,

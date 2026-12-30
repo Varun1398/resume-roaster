@@ -1,4 +1,4 @@
-from fastapi import APIRouter, File, UploadFile, HTTPException, status
+from fastapi import APIRouter, File, UploadFile, HTTPException, status, Depends
 from app.services.textExtractor import extractText
 from app.services.agent import roaster
 from app.services.resumeParser import parsedResume
@@ -6,6 +6,7 @@ from app.services.saveRoastMeta import saveRoastMeta
 from app.config.database import SessionLocal
 from app.models.roast import Roast
 from app.utils.hash_utils import generateResumeHash
+from app.internal_auth import validateInternalApiKey
 
 # fastApi router client
 router = APIRouter()
@@ -18,7 +19,7 @@ FileErrors = {
 }
 
 
-@router.post("/upload", status_code=status.HTTP_200_OK)
+@router.post("/upload", status_code=status.HTTP_200_OK, dependencies=[Depends(validateInternalApiKey)])
 async def uploadResume(file: UploadFile = File(...)):
 
     if not file.filename.endswith((".pdf", ".docx")):
