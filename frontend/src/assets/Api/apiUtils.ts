@@ -76,7 +76,7 @@ export interface SignUpResponse {
 }
 
 export const uploadResumeApi = async (formData: FormData): Promise<RoastResponse> => {
-  const response = await roastClient.post<RoastResponse>("resume/upload", formData, {
+  const response = await apiClient.post<RoastResponse>("resume/upload", formData, {
     headers: { "Content-Type": "multipart/form-data" },
   });
   return response.data;

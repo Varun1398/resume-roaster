@@ -4,6 +4,8 @@ import { logout, refresh } from './apiUtils'
 
 let refreshPromise: Promise<any> | null = null
 let logoutPromise: Promise<any> | null = null
+
+// NestJS Client
 export const apiClient: AxiosInstance = axios.create({
     baseURL: "http://localhost:3000/api/",
     headers: {
@@ -12,6 +14,8 @@ export const apiClient: AxiosInstance = axios.create({
     withCredentials: true
 
 })
+
+// Python Client
 export const roastClient: AxiosInstance = axios.create({
     baseURL: "http://localhost:8000",
     headers: {
@@ -57,7 +61,7 @@ apiClient.interceptors.response.use((response) => {
                 return apiClient(error.config)
             } catch (refreshError) {
                 try {
-                    if(!logoutPromise){
+                    if (!logoutPromise) {
                         logoutPromise = logout().finally(() => {
                             logoutPromise = null
                         })
