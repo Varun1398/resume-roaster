@@ -8,16 +8,17 @@ import RoastShare from "./RoastShare/RoastShare";
 import { Navigate, useParams } from "react-router-dom";
 import { useGetRoastById } from "../../assets/Hooks/useGetRoastById";
 import RoastResultSkeleton from "./Skeleton/RoastResultSkeleton";
+import ErrorPage from "../Error/ErrorPage";
 
 const RoastResult = () => {
   const { roastId } = useParams();
-  const { data, isLoading, isError } = useGetRoastById(roastId);
+  const { data, isLoading, isError, refetch, error } = useGetRoastById(roastId);
   const roast = data?.data?.roast;
   if (isLoading) {
     return <RoastResultSkeleton />;
   }
-  if(isError){
-    throw new Error
+  if (isError) {
+    return <ErrorPage error={error} onRetry={() => refetch()}/>;
   }
   if (!roast) {
     return (
