@@ -11,6 +11,8 @@ async def fetchRoastById(roastId: str):
     db = SessionLocal()
     try:
         roast = db.query(Roast).filter(Roast.id == roastId).first()
+        if not roast:
+            raise HTTPException(status_code=404, detail="Data not found")
         roastResponse = RoastOutput(
             roastScore=str(roast.roast_score),
             careerStatus=roast.career_status,
@@ -20,8 +22,6 @@ async def fetchRoastById(roastId: str):
             jobTitle=roast.job_title,
             categories=[CategoryScore(**category) for category in roast.categories],
         )
-        if not roast:
-            raise HTTPException(status_code=404, detail="Data not found")
         return {
             "id": roast.id,
             "status": "success",

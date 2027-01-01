@@ -57,7 +57,7 @@ export class ResumeService {
                 }
             }
 
-            // throw new InternalServerErrorException('Resume processing failed, Please try again later.');
+            throw new InternalServerErrorException('Resume processing failed, Please try again later.');
         }
     }
 }
